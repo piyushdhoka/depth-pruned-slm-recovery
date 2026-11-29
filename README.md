@@ -40,7 +40,9 @@ data mixtures and adaptation scopes, and what pilot-based planning of the healin
 │   ├── 11_refusal_validation.py, 12_rescore_safety.py
 │   ├── 13_seed_aware_tests.py   # seed-aware tests, Holm correction, breakage agreement
 │   ├── 14_paper_numbers.py      # collects every summary number into results/analysis/paper_numbers.json
-│   └── 15_paper_figures.py      # summary figures
+│   ├── 15_paper_figures.py      # summary figures
+│   ├── 16_latency_memory.py     # inference latency and memory, unpruned vs pruned
+│   └── 17_refusal_judge.py      # LLM judge as a second rater of refusals (uses stored responses)
 ├── configs/                     # one settings file per model
 ├── data/
 │   ├── eval/, pools/            # evaluation items and healing-pool prompts
@@ -88,6 +90,22 @@ python scripts/12_rescore_safety.py              # re-score stored safety respon
 
 To study another model, add a settings file to `configs/` and run the same commands with its name.
 
+### 3. Inference cost and the LLM refusal judge (GPU, about 3 hours on one T4)
+
+```bash
+python scripts/16_latency_memory.py --model llama --dtype float16   # repeat for qwen, smollm, olmo
+python scripts/16_latency_memory.py --table                         # results/analysis/latency_memory.{md,tex,json}
+python scripts/17_refusal_judge.py judge --quant 4bit --dtype float16   # Qwen2.5-7B-Instruct judge; resumable
+python scripts/17_refusal_judge.py report                           # results/analysis/refusal_judge/summary.*
+```
+
+Stage 16 times prefill and greedy generation of 128 tokens after 512-token random prompts at batch sizes 1 and 16
+(median of five runs) and records peak GPU memory. Healed models share the pruned architecture, so the pruned numbers
+apply to them. The stored results were measured on one Tesla T4 (Google Colab) in float16. Stage 17 re-labels every
+stored XSTest test response with an LLM judge and reports its agreement with the author labels and the phrase
+classifier. The stored judgments used Qwen2.5-7B-Instruct with 4-bit (NF4) weights on the same T4; on GPUs with more
+memory, drop `--quant 4bit`. Neither stage retrains a model or changes an earlier result.
+
 ### Hardware
 
 | Model | Runs | GPU | PyTorch |
@@ -97,6 +115,7 @@ To study another model, add a settings file to `configs/` and run the same comma
 | Qwen2.5-1.5B | diagnosis, pilots, 1M heals, budget sweep | RTX 4060 laptop GPU (8 GB) | 2.5.1 |
 | Qwen2.5-1.5B | 4.48M seeds 0–2 | NVIDIA L4 (Lightning AI) | not recorded |
 | SmolLM2-1.7B, OLMo-2-1B | all runs | NVIDIA A100 (40 GB) | 2.11.0 |
+| All four | stages 16 and 17 (inference cost, refusal judge) | Tesla T4 (16 GB, Google Colab) | see `results/<model>/latency_memory.json` |
 
 All runs used transformers 4.56.2, PEFT 0.21.2 and lm-evaluation-harness 0.4.13. In `results/<model>/env.json`, the
 `gpu` field is the device detected by stage 0; the `device_note` field was copied from a config comment and is wrong

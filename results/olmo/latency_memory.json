@@ -1,0 +1,67 @@
+{
+ "model": "olmo",
+ "model_id": "allenai/OLMo-2-0425-1B-Instruct",
+ "dtype": "float16",
+ "removed": [
+  8,
+  13
+ ],
+ "settings": {
+  "batch_sizes": [
+   1,
+   16
+  ],
+  "prompt_len": 512,
+  "new_tokens": 128,
+  "warmup": 2,
+  "repeats": 5
+ },
+ "env": {
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.56.2",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+ },
+ "unpruned": {
+  "n_blocks": 16,
+  "params_b": 1.484916736,
+  "weights_gb": 2.765873432159424,
+  "by_batch": {
+   "1": {
+    "prefill_ms": 73.45430500004113,
+    "generate_s": 3.1101826839999376,
+    "decode_ms_per_tok": 23.72444046093669,
+    "decode_tok_s": 42.15062528646536,
+    "peak_mem_gb": 2.8661136627197266
+   },
+   "16": {
+    "prefill_ms": 1119.160051000108,
+    "generate_s": 5.671889663999991,
+    "decode_ms_per_tok": 35.56820010156159,
+    "decode_tok_s": 449.8400243564064,
+    "peak_mem_gb": 4.250619888305664
+   }
+  }
+ },
+ "pruned": {
+  "n_blocks": 14,
+  "params_b": 1.350682624,
+  "weights_gb": 2.523777484893799,
+  "by_batch": {
+   "1": {
+    "prefill_ms": 68.92287699997723,
+    "generate_s": 2.951062967000098,
+    "decode_ms_per_tok": 22.516719453125944,
+    "decode_tok_s": 44.411442887217405,
+    "peak_mem_gb": 2.6082706451416016
+   },
+   "16": {
+    "prefill_ms": 984.4045219999771,
+    "generate_s": 4.93154290099983,
+    "decode_ms_per_tok": 30.83701858593635,
+    "decode_tok_s": 518.8569042565296,
+    "peak_mem_gb": 3.875589370727539
+   }
+  }
+ }
+}

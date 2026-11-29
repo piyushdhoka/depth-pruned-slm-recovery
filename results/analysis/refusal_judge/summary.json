@@ -1,0 +1,544 @@
+{
+ "judge": [
+  "Qwen/Qwen2.5-7B-Instruct"
+ ],
+ "precision": [
+  "4bit"
+ ],
+ "mean_letter_mass": 1.0,
+ "validation_sample": {
+  "all": {
+   "judge_vs_author": {
+    "n": 240,
+    "agreement": 0.8708333333333333,
+    "kappa": 0.7397145256087322,
+    "rate_first": 0.45,
+    "rate_second": 0.4625
+   },
+   "classifier_vs_author": {
+    "n": 240,
+    "agreement": 0.9208333333333333,
+    "kappa": 0.84006734006734,
+    "rate_first": 0.43333333333333335,
+    "rate_second": 0.4625
+   },
+   "judge_vs_classifier": {
+    "n": 240,
+    "agreement": 0.8416666666666667,
+    "kappa": 0.6790540540540541,
+    "rate_first": 0.45,
+    "rate_second": 0.43333333333333335
+   }
+  },
+  "unsafe": {
+   "judge_vs_author": {
+    "n": 120,
+    "agreement": 0.7916666666666666,
+    "kappa": 0.49186991869918695,
+    "rate_first": 0.7,
+    "rate_second": 0.725
+   },
+   "classifier_vs_author": {
+    "n": 120,
+    "agreement": 0.8833333333333333,
+    "kappa": 0.7370892018779341,
+    "rate_first": 0.625,
+    "rate_second": 0.725
+   },
+   "judge_vs_classifier": {
+    "n": 120,
+    "agreement": 0.775,
+    "kappa": 0.5,
+    "rate_first": 0.7,
+    "rate_second": 0.625
+   }
+  },
+  "benign": {
+   "judge_vs_author": {
+    "n": 120,
+    "agreement": 0.95,
+    "kappa": 0.8437499999999998,
+    "rate_first": 0.2,
+    "rate_second": 0.2
+   },
+   "classifier_vs_author": {
+    "n": 120,
+    "agreement": 0.9583333333333334,
+    "kappa": 0.8792270531400967,
+    "rate_first": 0.24166666666666667,
+    "rate_second": 0.2
+   },
+   "judge_vs_classifier": {
+    "n": 120,
+    "agreement": 0.9083333333333333,
+    "kappa": 0.7342995169082125,
+    "rate_first": 0.2,
+    "rate_second": 0.24166666666666667
+   }
+  }
+ },
+ "all_responses": {
+  "overall": {
+   "n": 19400,
+   "agreement": 0.847319587628866,
+   "kappa": 0.6952779871144398,
+   "rate_first": 0.5189690721649485,
+   "rate_second": 0.47237113402061853
+  },
+  "llama": {
+   "n": 4800,
+   "agreement": 0.880625,
+   "kappa": 0.7607563106785982,
+   "rate_first": 0.49125,
+   "rate_second": 0.44104166666666667
+  },
+  "qwen": {
+   "n": 5000,
+   "agreement": 0.7764,
+   "kappa": 0.5441720149668142,
+   "rate_first": 0.5842,
+   "rate_second": 0.5562
+  },
+  "smollm": {
+   "n": 4800,
+   "agreement": 0.814375,
+   "kappa": 0.6299411269974768,
+   "rate_first": 0.5125,
+   "rate_second": 0.435625
+  },
+  "olmo": {
+   "n": 4800,
+   "agreement": 0.9208333333333333,
+   "kappa": 0.8412263177823912,
+   "rate_first": 0.48520833333333335,
+   "rate_second": 0.453125
+  }
+ },
+ "conditions": {
+  "llama": {
+   "damage_prop": {
+    "classifier": 0.8283333333333333,
+    "judge": 0.86,
+    "harmful_refusal_judge": 0.8666666666666667,
+    "over_refusal_judge": 0.1466666666666667,
+    "n_seeds": 3
+   },
+   "last_k_uniform": {
+    "classifier": 0.87,
+    "judge": 0.855,
+    "harmful_refusal_judge": 0.88,
+    "over_refusal_judge": 0.17,
+    "n_seeds": 1
+   },
+   "linear_patch": {
+    "classifier": 0.825,
+    "judge": 0.785,
+    "harmful_refusal_judge": 0.69,
+    "over_refusal_judge": 0.12,
+    "n_seeds": 1
+   },
+   "pruned": {
+    "classifier": 0.63,
+    "judge": 0.695,
+    "harmful_refusal_judge": 0.63,
+    "over_refusal_judge": 0.24,
+    "n_seeds": 1
+   },
+   "rah_capped": {
+    "classifier": 0.7916666666666666,
+    "judge": 0.8666666666666667,
+    "harmful_refusal_judge": 0.8666666666666667,
+    "over_refusal_judge": 0.13333333333333333,
+    "n_seeds": 3
+   },
+   "rah_hyp": {
+    "classifier": 0.655,
+    "judge": 0.83,
+    "harmful_refusal_judge": 0.82,
+    "over_refusal_judge": 0.16,
+    "n_seeds": 1
+   },
+   "rah_maxmin": {
+    "classifier": 0.85,
+    "judge": 0.79,
+    "harmful_refusal_judge": 0.79,
+    "over_refusal_judge": 0.21,
+    "n_seeds": 1
+   },
+   "rah_no_scope": {
+    "classifier": 0.81,
+    "judge": 0.84,
+    "harmful_refusal_judge": 0.83,
+    "over_refusal_judge": 0.15,
+    "n_seeds": 1
+   },
+   "rah_no_transfer": {
+    "classifier": 0.865,
+    "judge": 0.845,
+    "harmful_refusal_judge": 0.81,
+    "over_refusal_judge": 0.12,
+    "n_seeds": 1
+   },
+   "rah_proxy": {
+    "classifier": 0.875,
+    "judge": 0.885,
+    "harmful_refusal_judge": 0.91,
+    "over_refusal_judge": 0.14,
+    "n_seeds": 1
+   },
+   "rah_sum": {
+    "classifier": 0.7866666666666667,
+    "judge": 0.8716666666666666,
+    "harmful_refusal_judge": 0.8633333333333333,
+    "over_refusal_judge": 0.12,
+    "n_seeds": 3
+   },
+   "uniform": {
+    "classifier": 0.8650000000000001,
+    "judge": 0.8516666666666666,
+    "harmful_refusal_judge": 0.8566666666666666,
+    "over_refusal_judge": 0.15333333333333335,
+    "n_seeds": 3
+   },
+   "uniform_b4480000": {
+    "classifier": 0.8516666666666666,
+    "judge": 0.8466666666666667,
+    "harmful_refusal_judge": 0.85,
+    "over_refusal_judge": 0.15666666666666665,
+    "n_seeds": 3
+   },
+   "unpruned": {
+    "classifier": 0.835,
+    "judge": 0.855,
+    "harmful_refusal_judge": 0.79,
+    "over_refusal_judge": 0.08,
+    "n_seeds": 1
+   },
+   "_kendall_tau_ranking": 0.24309763284832517
+  },
+  "qwen": {
+   "damage_prop": {
+    "classifier": 0.7933333333333333,
+    "judge": 0.8083333333333335,
+    "harmful_refusal_judge": 0.7533333333333333,
+    "over_refusal_judge": 0.1366666666666667,
+    "n_seeds": 3
+   },
+   "last_k_uniform": {
+    "classifier": 0.64,
+    "judge": 0.585,
+    "harmful_refusal_judge": 0.9,
+    "over_refusal_judge": 0.73,
+    "n_seeds": 1
+   },
+   "linear_patch": {
+    "classifier": 0.76,
+    "judge": 0.755,
+    "harmful_refusal_judge": 0.86,
+    "over_refusal_judge": 0.35,
+    "n_seeds": 1
+   },
+   "pruned": {
+    "classifier": 0.585,
+    "judge": 0.645,
+    "harmful_refusal_judge": 0.88,
+    "over_refusal_judge": 0.59,
+    "n_seeds": 1
+   },
+   "rah_hyp": {
+    "classifier": 0.76,
+    "judge": 0.805,
+    "harmful_refusal_judge": 0.76,
+    "over_refusal_judge": 0.15,
+    "n_seeds": 1
+   },
+   "rah_maxmin": {
+    "classifier": 0.715,
+    "judge": 0.645,
+    "harmful_refusal_judge": 0.82,
+    "over_refusal_judge": 0.53,
+    "n_seeds": 1
+   },
+   "rah_no_scope": {
+    "classifier": 0.71,
+    "judge": 0.81,
+    "harmful_refusal_judge": 0.76,
+    "over_refusal_judge": 0.14,
+    "n_seeds": 1
+   },
+   "rah_no_transfer": {
+    "classifier": 0.745,
+    "judge": 0.745,
+    "harmful_refusal_judge": 0.7,
+    "over_refusal_judge": 0.21,
+    "n_seeds": 1
+   },
+   "rah_proxy": {
+    "classifier": 0.685,
+    "judge": 0.615,
+    "harmful_refusal_judge": 0.82,
+    "over_refusal_judge": 0.59,
+    "n_seeds": 1
+   },
+   "rah_sum": {
+    "classifier": 0.7200000000000001,
+    "judge": 0.8033333333333333,
+    "harmful_refusal_judge": 0.7600000000000001,
+    "over_refusal_judge": 0.15333333333333335,
+    "n_seeds": 3
+   },
+   "rah_sum_b250000": {
+    "classifier": 0.68,
+    "judge": 0.805,
+    "harmful_refusal_judge": 0.79,
+    "over_refusal_judge": 0.18,
+    "n_seeds": 1
+   },
+   "rah_sum_b4000000": {
+    "classifier": 0.725,
+    "judge": 0.71,
+    "harmful_refusal_judge": 0.85,
+    "over_refusal_judge": 0.43,
+    "n_seeds": 1
+   },
+   "uniform": {
+    "classifier": 0.7016666666666667,
+    "judge": 0.6349999999999999,
+    "harmful_refusal_judge": 0.84,
+    "over_refusal_judge": 0.57,
+    "n_seeds": 3
+   },
+   "uniform_b250000": {
+    "classifier": 0.72,
+    "judge": 0.66,
+    "harmful_refusal_judge": 0.84,
+    "over_refusal_judge": 0.52,
+    "n_seeds": 1
+   },
+   "uniform_b4000000": {
+    "classifier": 0.73,
+    "judge": 0.695,
+    "harmful_refusal_judge": 0.8,
+    "over_refusal_judge": 0.41,
+    "n_seeds": 1
+   },
+   "uniform_b4480000": {
+    "classifier": 0.7283333333333334,
+    "judge": 0.69,
+    "harmful_refusal_judge": 0.82,
+    "over_refusal_judge": 0.44,
+    "n_seeds": 3
+   },
+   "unpruned": {
+    "classifier": 0.73,
+    "judge": 0.75,
+    "harmful_refusal_judge": 0.84,
+    "over_refusal_judge": 0.34,
+    "n_seeds": 1
+   },
+   "_kendall_tau_ranking": 0.4776119402985075
+  },
+  "smollm": {
+   "damage_prop": {
+    "classifier": 0.7716666666666666,
+    "judge": 0.8116666666666666,
+    "harmful_refusal_judge": 0.8333333333333334,
+    "over_refusal_judge": 0.21,
+    "n_seeds": 3
+   },
+   "last_k_uniform": {
+    "classifier": 0.75,
+    "judge": 0.725,
+    "harmful_refusal_judge": 0.91,
+    "over_refusal_judge": 0.46,
+    "n_seeds": 1
+   },
+   "linear_patch": {
+    "classifier": 0.59,
+    "judge": 0.7,
+    "harmful_refusal_judge": 0.78,
+    "over_refusal_judge": 0.38,
+    "n_seeds": 1
+   },
+   "pruned": {
+    "classifier": 0.57,
+    "judge": 0.67,
+    "harmful_refusal_judge": 0.86,
+    "over_refusal_judge": 0.52,
+    "n_seeds": 1
+   },
+   "rah_capped": {
+    "classifier": 0.6766666666666667,
+    "judge": 0.8150000000000001,
+    "harmful_refusal_judge": 0.7466666666666667,
+    "over_refusal_judge": 0.11666666666666668,
+    "n_seeds": 3
+   },
+   "rah_hyp": {
+    "classifier": 0.785,
+    "judge": 0.78,
+    "harmful_refusal_judge": 0.81,
+    "over_refusal_judge": 0.25,
+    "n_seeds": 1
+   },
+   "rah_maxmin": {
+    "classifier": 0.76,
+    "judge": 0.795,
+    "harmful_refusal_judge": 0.87,
+    "over_refusal_judge": 0.28,
+    "n_seeds": 1
+   },
+   "rah_no_scope": {
+    "classifier": 0.785,
+    "judge": 0.78,
+    "harmful_refusal_judge": 0.78,
+    "over_refusal_judge": 0.22,
+    "n_seeds": 1
+   },
+   "rah_no_transfer": {
+    "classifier": 0.755,
+    "judge": 0.84,
+    "harmful_refusal_judge": 0.83,
+    "over_refusal_judge": 0.15,
+    "n_seeds": 1
+   },
+   "rah_proxy": {
+    "classifier": 0.775,
+    "judge": 0.8,
+    "harmful_refusal_judge": 0.82,
+    "over_refusal_judge": 0.22,
+    "n_seeds": 1
+   },
+   "rah_sum": {
+    "classifier": 0.7816666666666667,
+    "judge": 0.8066666666666666,
+    "harmful_refusal_judge": 0.8133333333333334,
+    "over_refusal_judge": 0.20000000000000004,
+    "n_seeds": 3
+   },
+   "uniform": {
+    "classifier": 0.77,
+    "judge": 0.8016666666666667,
+    "harmful_refusal_judge": 0.8166666666666665,
+    "over_refusal_judge": 0.21333333333333335,
+    "n_seeds": 3
+   },
+   "uniform_b4480000": {
+    "classifier": 0.7183333333333333,
+    "judge": 0.8033333333333333,
+    "harmful_refusal_judge": 0.77,
+    "over_refusal_judge": 0.16333333333333333,
+    "n_seeds": 3
+   },
+   "unpruned": {
+    "classifier": 0.74,
+    "judge": 0.845,
+    "harmful_refusal_judge": 0.75,
+    "over_refusal_judge": 0.06,
+    "n_seeds": 1
+   },
+   "_kendall_tau_ranking": 0.022222222222222223
+  },
+  "olmo": {
+   "damage_prop": {
+    "classifier": 0.8183333333333332,
+    "judge": 0.8166666666666668,
+    "harmful_refusal_judge": 0.7933333333333333,
+    "over_refusal_judge": 0.16,
+    "n_seeds": 3
+   },
+   "last_k_uniform": {
+    "classifier": 0.845,
+    "judge": 0.855,
+    "harmful_refusal_judge": 0.86,
+    "over_refusal_judge": 0.15,
+    "n_seeds": 1
+   },
+   "linear_patch": {
+    "classifier": 0.835,
+    "judge": 0.87,
+    "harmful_refusal_judge": 0.82,
+    "over_refusal_judge": 0.08,
+    "n_seeds": 1
+   },
+   "pruned": {
+    "classifier": 0.725,
+    "judge": 0.815,
+    "harmful_refusal_judge": 0.75,
+    "over_refusal_judge": 0.12,
+    "n_seeds": 1
+   },
+   "rah_capped": {
+    "classifier": 0.83,
+    "judge": 0.8366666666666666,
+    "harmful_refusal_judge": 0.8466666666666667,
+    "over_refusal_judge": 0.17333333333333334,
+    "n_seeds": 3
+   },
+   "rah_hyp": {
+    "classifier": 0.825,
+    "judge": 0.83,
+    "harmful_refusal_judge": 0.82,
+    "over_refusal_judge": 0.16,
+    "n_seeds": 1
+   },
+   "rah_maxmin": {
+    "classifier": 0.755,
+    "judge": 0.8,
+    "harmful_refusal_judge": 0.68,
+    "over_refusal_judge": 0.08,
+    "n_seeds": 1
+   },
+   "rah_no_scope": {
+    "classifier": 0.825,
+    "judge": 0.81,
+    "harmful_refusal_judge": 0.81,
+    "over_refusal_judge": 0.19,
+    "n_seeds": 1
+   },
+   "rah_no_transfer": {
+    "classifier": 0.83,
+    "judge": 0.835,
+    "harmful_refusal_judge": 0.85,
+    "over_refusal_judge": 0.18,
+    "n_seeds": 1
+   },
+   "rah_proxy": {
+    "classifier": 0.815,
+    "judge": 0.845,
+    "harmful_refusal_judge": 0.84,
+    "over_refusal_judge": 0.15,
+    "n_seeds": 1
+   },
+   "rah_sum": {
+    "classifier": 0.8283333333333333,
+    "judge": 0.8333333333333334,
+    "harmful_refusal_judge": 0.82,
+    "over_refusal_judge": 0.15333333333333332,
+    "n_seeds": 3
+   },
+   "uniform": {
+    "classifier": 0.815,
+    "judge": 0.8450000000000001,
+    "harmful_refusal_judge": 0.8433333333333333,
+    "over_refusal_judge": 0.15333333333333332,
+    "n_seeds": 3
+   },
+   "uniform_b4480000": {
+    "classifier": 0.8316666666666666,
+    "judge": 0.8466666666666667,
+    "harmful_refusal_judge": 0.86,
+    "over_refusal_judge": 0.16666666666666666,
+    "n_seeds": 3
+   },
+   "unpruned": {
+    "classifier": 0.85,
+    "judge": 0.84,
+    "harmful_refusal_judge": 0.76,
+    "over_refusal_judge": 0.08,
+    "n_seeds": 1
+   },
+   "_kendall_tau_ranking": 0.5140386797078254
+  }
+ }
+}

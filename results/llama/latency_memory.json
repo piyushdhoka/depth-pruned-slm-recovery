@@ -1,0 +1,67 @@
+{
+ "model": "llama",
+ "model_id": "unsloth/Llama-3.2-1B-Instruct",
+ "dtype": "float16",
+ "removed": [
+  12,
+  13
+ ],
+ "settings": {
+  "batch_sizes": [
+   1,
+   16
+  ],
+  "prompt_len": 512,
+  "new_tokens": 128,
+  "warmup": 2,
+  "repeats": 5
+ },
+ "env": {
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.56.2",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+ },
+ "unpruned": {
+  "n_blocks": 16,
+  "params_b": 1.2358144,
+  "weights_gb": 2.302860736846924,
+  "by_batch": {
+   "1": {
+    "prefill_ms": 59.173310000005586,
+    "generate_s": 2.487610034999989,
+    "decode_ms_per_tok": 18.97216191406237,
+    "decode_tok_s": 52.70880590887164,
+    "peak_mem_gb": 2.3578133583068848
+   },
+   "16": {
+    "prefill_ms": 810.1914129999841,
+    "generate_s": 4.100979295999991,
+    "decode_ms_per_tok": 25.709280335937557,
+    "decode_tok_s": 622.3433635998944,
+    "peak_mem_gb": 3.0629982948303223
+   }
+  }
+ },
+ "pruned": {
+  "n_blocks": 14,
+  "params_b": 1.114171392,
+  "weights_gb": 2.0842175483703613,
+  "by_batch": {
+   "1": {
+    "prefill_ms": 53.96770300001208,
+    "generate_s": 2.2687733619999904,
+    "decode_ms_per_tok": 17.30316921093733,
+    "decode_tok_s": 57.79288105024715,
+    "peak_mem_gb": 2.1292824745178223
+   },
+   "16": {
+    "prefill_ms": 770.6006669999965,
+    "generate_s": 3.807811443999981,
+    "decode_ms_per_tok": 23.728209195312377,
+    "decode_tok_s": 674.3028885281776,
+    "peak_mem_gb": 2.8051705360412598
+   }
+  }
+ }
+}
